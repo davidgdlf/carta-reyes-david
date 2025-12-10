@@ -1,0 +1,228 @@
+/* ---------------------------------- */
+/* 1. ESTILOS GLOBALES Y FONDO NOCTURNO */
+/* ---------------------------------- */
+body {
+    /* Fondo que simula la noche estrellada */
+    background-color: #0b1a32; 
+    color: #ffda6a; 
+    font-family: 'Permanent Marker', cursive; 
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center; /* Centrar horizontalmente */
+    align-items: center; /* Centrar verticalmente */
+    min-height: 100vh; 
+}
+
+/* ---------------------------------- */
+/* 2. CONTENEDOR DE LA CARTA (EL PERGAMINO) */
+/* ---------------------------------- */
+#carta-container {
+    width: 90%;
+    max-width: 750px; 
+    padding: 40px 50px;
+    margin: 30px 0; 
+    
+    background-color: #f7f3e8; 
+    color: #333; 
+    border: 8px solid #6a1b9a; 
+    border-radius: 12px;
+    
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.7),
+                0 0 15px rgba(106, 27, 154, 0.8); 
+    
+    /* INTERLINEADO */
+    line-height: 1.3; 
+    text-align: left;
+    
+    /* OCULTAR Y PREPARAR PARA LA REVELACIÓN MÁGICA */
+    opacity: 0; 
+    transform: scale(0.8); 
+    /* La transición es corta y rápida */
+    transition: opacity 0.8s ease-in 2s, transform 0.8s ease-out 2s; 
+}
+
+/* Regla para revelar la carta con zoom y fade-in */
+body.estrella-completa #carta-container {
+    opacity: 1; 
+    transform: scale(1); 
+}
+
+/* ---------------------------------- */
+/* 3. TIPOGRAFÍA Y ENCABEZADOS */
+/* ---------------------------------- */
+.encabezado {
+    text-align: center;
+    border-bottom: 2px dashed #999;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 3em;
+    color: #c0392b; 
+    text-shadow: 2px 2px 0 #fff; 
+}
+
+h2 {
+    font-size: 1.8em;
+    color: #6a1b9a; 
+    margin-top: 15px; 
+}
+
+/* Ajuste de párrafos */
+.cuerpo-carta p {
+    margin-bottom: 5px; 
+}
+
+/* ---------------------------------- */
+/* 4. LISTAS Y FIRMA */
+/* ---------------------------------- */
+.lista-deseos li, .lista-regalos li {
+    margin-bottom: 2px; /* Espacio mínimo */
+    padding-left: 10px;
+    list-style: none;
+}
+
+.lista-deseos li::before, .lista-regalos li::before {
+    content: "⭐ "; 
+    color: #ffda6a;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+.despedida {
+    margin-top: 30px;
+    border-top: 1px solid #ccc;
+    padding-top: 15px;
+}
+
+.firma {
+    margin-top: 30px;
+    text-align: right;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.mi-nombre {
+    color: #c0392b; 
+    font-size: 1.5em;
+    margin-top: 5px;
+}
+
+/* ---------------------------------- */
+/* 6. ESTRELLA FUGAZ AL INICIO */
+/* ---------------------------------- */
+#estrella-fugaz {
+    position: fixed; 
+    top: -50px; 
+    left: -50px; 
+    width: 0;
+    height: 0;
+    z-index: 1000; 
+    opacity: 0;
+    animation: estrellaFugazAnim 2s ease-in forwards; 
+}
+
+/* El elemento principal de la estrella */
+#estrella-fugaz::before {
+    content: '⭐'; 
+    position: absolute;
+    font-size: 7em; 
+    transform: rotate(-45deg); 
+    left: 0;
+    top: 0;
+    color: #fff;
+    text-shadow: 0 0 20px #ffd700; 
+}
+
+/* La cola o estela de la estrella fugaz */
+#estrella-fugaz::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 500px; /* Longitud */
+    height: 10px; /* Grosor */
+    background: linear-gradient(to left, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: translateY(-50%) rotate(225deg); 
+    transform-origin: left center;
+    opacity: 0.9;
+}
+
+/* Definimos la animación de la estrella */
+@keyframes estrellaFugazAnim {
+    0% {
+        top: -100px;
+        left: -100px;
+        opacity: 0;
+    }
+    1% {
+        opacity: 1; 
+    }
+    100% {
+        top: 120vh; 
+        left: 120vw; 
+        opacity: 0; 
+    }
+}
+
+/* ---------------------------------- */
+/* 7. MEDIA QUERIES (RESPONSIVE) */
+/* ---------------------------------- */
+
+/* Reglas para pantallas pequeñas (móviles) */
+@media (max-width: 600px) {
+    
+    /* 1. Contenedor de la carta */
+    #carta-container {
+        padding: 20px 25px; /* Reducir el padding interno */
+        margin: 10px 0; /* Menos margen vertical */
+        border: 4px solid #6a1b9a; /* Borde más fino */
+    }
+
+    /* 2. Tamaños de fuente */
+    h1 {
+        font-size: 2em; /* Título principal más pequeño */
+    }
+
+    h2 {
+        font-size: 1.5em; /* Subtítulos más pequeños */
+        margin-top: 10px; /* Menos margen arriba */
+    }
+
+    .firma {
+        font-size: 1em; 
+    }
+
+    .mi-nombre {
+        font-size: 1.2em; 
+    }
+    
+    /* 3. Estrella fugaz (Ajustar para que no sea excesivamente grande en móvil) */
+    #estrella-fugaz::before {
+        font-size: 4em; /* Reducir el tamaño de la estrella */
+    }
+
+    #estrella-fugaz::after {
+        width: 300px; /* Acortar la cola */
+        height: 6px; /* Hacer la cola más fina */
+    }
+}
+
+/* Reglas para móviles muy pequeños */
+@media (max-width: 400px) {
+    #carta-container {
+        padding: 15px 20px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+    
+    /* Reducir aún más la estrella fugaz en dispositivos muy pequeños */
+    #estrella-fugaz::before {
+        font-size: 3em; 
+    }
+}
